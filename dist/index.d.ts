@@ -33,4 +33,28 @@ declare class SecureVault {
     private saveSession;
 }
 
-export { SecureVault, type SecureVaultConfig, type SignInParams, type SignUpParams, type VaultUser };
+interface AdminUser {
+    id: number;
+    firstName: string;
+    lastName: string;
+    email: string;
+    enabled: boolean;
+    createdAt: string;
+}
+interface TokenVerification {
+    valid: boolean;
+    email?: string;
+    expired?: boolean;
+    error?: string;
+}
+declare class VaultAdmin {
+    private client;
+    constructor(secretKey: string, baseUrl: string);
+    getUsers(): Promise<AdminUser[]>;
+    deleteUser(email: string): Promise<void>;
+    disableUser(email: string): Promise<void>;
+    enableUser(email: string): Promise<void>;
+    verifyToken(token: string): Promise<TokenVerification>;
+}
+
+export { type AdminUser, SecureVault, type SecureVaultConfig, type SignInParams, type SignUpParams, type TokenVerification, VaultAdmin, type VaultUser };

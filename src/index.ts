@@ -1,2 +1,9 @@
 export { SecureVault } from "./SecureVault"
-export type { SecureVaultConfig, SignUpParams, SignInParams, VaultUser } from "./types"
+export { VaultAdmin } from "./admin"
+export type { 
+  SecureVaultConfig, 
+  SignUpParams, 
+  SignInParams, 
+  VaultUser 
+} from "./types"
+export type { AdminUser, TokenVerification } from "./admin"

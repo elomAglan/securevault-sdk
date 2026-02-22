@@ -11556,7 +11556,8 @@ var require_follow_redirects = __commonJS({
 // src/index.ts
 var index_exports = {};
 __export(index_exports, {
-  SecureVault: () => SecureVault
+  SecureVault: () => SecureVault,
+  VaultAdmin: () => VaultAdmin
 });
 module.exports = __toCommonJS(index_exports);
 
@@ -15277,9 +15278,40 @@ var SecureVault = class {
     }
   }
 };
+
+// src/admin.ts
+var VaultAdmin = class {
+  constructor(secretKey, baseUrl) {
+    this.client = axios_default.create({
+      baseURL: `${baseUrl}/sdk/admin`,
+      headers: {
+        "Content-Type": "application/json",
+        "X-Secret-Key": secretKey
+      }
+    });
+  }
+  async getUsers() {
+    const response = await this.client.get("/users");
+    return response.data;
+  }
+  async deleteUser(email) {
+    await this.client.delete(`/users/${email}`);
+  }
+  async disableUser(email) {
+    await this.client.patch(`/users/${email}/disable`);
+  }
+  async enableUser(email) {
+    await this.client.patch(`/users/${email}/enable`);
+  }
+  async verifyToken(token) {
+    const response = await this.client.post("/verify-token", { token });
+    return response.data;
+  }
+};
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
-  SecureVault
+  SecureVault,
+  VaultAdmin
 });
 /*! Bundled license information:
 
