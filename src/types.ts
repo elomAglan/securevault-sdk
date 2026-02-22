@@ -14,7 +14,7 @@ export interface SignInParams {
   email: string
   password: string
 }
-
+ 
 export interface VaultUser {
   email: string
   firstName: string
