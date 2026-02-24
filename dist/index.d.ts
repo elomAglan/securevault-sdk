@@ -24,12 +24,15 @@ declare class SecureVault {
     private auth;
     private currentUser;
     private baseUrl;
+    private publicKey;
     constructor(config: SecureVaultConfig);
     signUp(params: SignUpParams): Promise<VaultUser>;
     signIn(params: SignInParams): Promise<VaultUser>;
     signOut(): void;
     getUser(): VaultUser | null;
     isSignedIn(): boolean;
+    forgotPassword(email: string): Promise<void>;
+    resetPassword(token: string, newPassword: string): Promise<void>;
     private saveSession;
 }
 

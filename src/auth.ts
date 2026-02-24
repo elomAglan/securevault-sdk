@@ -22,4 +22,12 @@ export class VaultAuth {
     const response = await this.client.post("/login", params)
     return response.data
   }
+
+  async forgotPassword(email: string): Promise<void> {
+    await this.client.post("/forgot-password", { email })
+  }
+
+  async resetPassword(token: string, newPassword: string): Promise<void> {
+    await this.client.post("/reset-password", { token, newPassword })
+  }
 }

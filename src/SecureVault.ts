@@ -5,9 +5,11 @@ export class SecureVault {
   private auth: VaultAuth
   private currentUser: VaultUser | null = null
   private baseUrl: string
+  private publicKey: string
 
   constructor(config: SecureVaultConfig) {
     this.baseUrl = config.baseUrl || "https://api.securevault.com"
+    this.publicKey = config.publicKey
     this.auth = new VaultAuth(config.publicKey, this.baseUrl)
   }
 
@@ -46,6 +48,14 @@ export class SecureVault {
 
   isSignedIn(): boolean {
     return this.getUser() !== null
+  }
+
+  async forgotPassword(email: string): Promise<void> {
+    await this.auth.forgotPassword(email)
+  }
+
+  async resetPassword(token: string, newPassword: string): Promise<void> {
+    await this.auth.resetPassword(token, newPassword)
   }
 
   private saveSession(user: VaultUser): void {

@@ -15227,6 +15227,12 @@ var VaultAuth = class {
     const response = await this.client.post("/login", params);
     return response.data;
   }
+  async forgotPassword(email) {
+    await this.client.post("/forgot-password", { email });
+  }
+  async resetPassword(token, newPassword) {
+    await this.client.post("/reset-password", { token, newPassword });
+  }
 };
 
 // src/SecureVault.ts
@@ -15234,6 +15240,7 @@ var SecureVault = class {
   constructor(config) {
     this.currentUser = null;
     this.baseUrl = config.baseUrl || "https://api.securevault.com";
+    this.publicKey = config.publicKey;
     this.auth = new VaultAuth(config.publicKey, this.baseUrl);
   }
   async signUp(params) {
@@ -15267,6 +15274,12 @@ var SecureVault = class {
   }
   isSignedIn() {
     return this.getUser() !== null;
+  }
+  async forgotPassword(email) {
+    await this.auth.forgotPassword(email);
+  }
+  async resetPassword(token, newPassword) {
+    await this.auth.resetPassword(token, newPassword);
   }
   saveSession(user) {
     if (typeof window !== "undefined") {
