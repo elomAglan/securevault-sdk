@@ -15218,6 +15218,7 @@ var {
 var VaultAuth = class {
   constructor(publicKey, baseUrl) {
     this.publicKey = publicKey;
+    this.baseUrl = baseUrl;
     this.client = axios_default.create({
       baseURL: `${baseUrl}/sdk/${publicKey}/auth`,
       headers: { "Content-Type": "application/json" }
@@ -15236,6 +15237,26 @@ var VaultAuth = class {
   }
   async resetPassword(token, newPassword) {
     await this.client.post("/reset-password", { token, newPassword });
+  }
+  signInWithGoogle() {
+    window.location.href = `${this.baseUrl}/sdk/${this.publicKey}/oauth/google`;
+  }
+  signInWithGithub() {
+    window.location.href = `${this.baseUrl}/sdk/${this.publicKey}/oauth/github`;
+  }
+  handleOAuthCallback() {
+    if (typeof window === "undefined") return null;
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+    const email = params.get("email");
+    const error = params.get("error");
+    if (error || !token || !email) return null;
+    return {
+      token,
+      email,
+      firstName: params.get("firstName") ?? "",
+      lastName: params.get("lastName") ?? ""
+    };
   }
 };
 
@@ -15284,6 +15305,27 @@ var SecureVault = class {
   }
   async resetPassword(token, newPassword) {
     await this.auth.resetPassword(token, newPassword);
+  }
+  signInWithGoogle() {
+    this.auth.signInWithGoogle();
+  }
+  signInWithGithub() {
+    this.auth.signInWithGithub();
+  }
+  handleOAuthCallback() {
+    const result = this.auth.handleOAuthCallback();
+    if (result) {
+      const user = {
+        email: result.email,
+        firstName: result.firstName,
+        lastName: result.lastName,
+        accessToken: result.token,
+        refreshToken: ""
+      };
+      this.currentUser = user;
+      this.saveSession(user);
+    }
+    return result;
   }
   saveSession(user) {
     if (typeof window !== "undefined") {

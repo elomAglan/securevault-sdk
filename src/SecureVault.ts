@@ -58,6 +58,30 @@ export class SecureVault {
     await this.auth.resetPassword(token, newPassword)
   }
 
+  signInWithGoogle(): void {
+    this.auth.signInWithGoogle()
+  }
+
+  signInWithGithub(): void {
+    this.auth.signInWithGithub()
+  }
+
+  handleOAuthCallback(): { token: string; email: string; firstName: string; lastName: string } | null {
+    const result = this.auth.handleOAuthCallback()
+    if (result) {
+      const user: VaultUser = {
+        email: result.email,
+        firstName: result.firstName,
+        lastName: result.lastName,
+        accessToken: result.token,
+        refreshToken: "",
+      }
+      this.currentUser = user
+      this.saveSession(user)
+    }
+    return result
+  }
+
   private saveSession(user: VaultUser): void {
     if (typeof window !== "undefined") {
       localStorage.setItem("sv_user", JSON.stringify(user))

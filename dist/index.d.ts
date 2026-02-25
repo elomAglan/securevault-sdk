@@ -33,6 +33,14 @@ declare class SecureVault {
     isSignedIn(): boolean;
     forgotPassword(email: string): Promise<void>;
     resetPassword(token: string, newPassword: string): Promise<void>;
+    signInWithGoogle(): void;
+    signInWithGithub(): void;
+    handleOAuthCallback(): {
+        token: string;
+        email: string;
+        firstName: string;
+        lastName: string;
+    } | null;
     private saveSession;
 }
 
