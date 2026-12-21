@@ -1,4 +1,16 @@
-# Node
+# Dépendances et build
 node_modules/
 dist/
 build/
+coverage/
+*.tgz
+
+# Environnement
+.env
+.env.*
+
+# Logs et éditeurs
+*.log
+.DS_Store
+.idea/
+.vscode/

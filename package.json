@@ -1,22 +1,62 @@
 {
   "name": "@vaultsecure/js",
-  "version": "1.0.3",
-  "description": "SDK officiel SecureVault",
-  "main": "dist/index.js",
-  "module": "dist/index.mjs",
-  "types": "dist/index.d.ts",
+  "version": "2.0.0",
+  "description": "SDK JavaScript / TypeScript officiel de SecureVault : inscription, connexion, OAuth et administration des utilisateurs.",
+  "keywords": [
+    "auth",
+    "authentication",
+    "oauth",
+    "jwt",
+    "securevault",
+    "sdk"
+  ],
+  "license": "MIT",
+  "author": "Elom AGLAN",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elomAglan/securevault-sdk.git"
+  },
+  "homepage": "https://github.com/elomAglan/securevault-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/elomAglan/securevault-sdk/issues"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
-    }
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts",
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch"
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
-  "files": ["dist"],
-  "keywords": ["auth", "securevault", "sdk"],
-  "license": "MIT"
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "happy-dom": "^21.0.4",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
 }
